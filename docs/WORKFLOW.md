@@ -10,21 +10,19 @@ Every task moves through a natural progression. You do not need to use every pha
 
 Ask structured questions until the goal, constraints, and acceptance criteria are concrete. Don't start building until you can state in one sentence what "done" looks like.
 
-> **With OMC/OMX:** `/oh-my-claudecode:deep-interview` runs Socratic Q&A until ambiguity drops below 20%, producing a spec at `.omc/specs/`.
+> **With OMC:** `/deep-interview` runs Socratic Q&A, then the result should become a spec under `.omc/specs/` or a plan under `.omc/plans/active/`.
 
 ### 2. Plan (when the task is non-trivial)
 
 Write a plan file in `.omc/plans/active/` using the 7-section schema in `.omc/plans/handoff-template.md`. The plan must include acceptance criteria — testable bullets that define success. For risky or multi-file work, get the plan reviewed before executing. See `.omc/plans/WORKFLOW.md` for the stage-folder lifecycle and `.omc/RULES.md` for non-negotiable principles.
 
-> **With OMC/OMX:** `/oh-my-claudecode:plan` or `/ralplan` runs a Planner → Architect → Critic consensus loop.
+> **With OMC:** `/ralplan` reviews the plan; `osc-omc handoff <plan-path>` emits OMC-native commands.
 
 ### 3. Execute (build it)
 
 Implement what the plan says. Independent tasks can run in parallel. Every change must trace back to a plan file or amendment.
 
 > **With OMC:** `/oh-my-claudecode:autopilot` or `/ralph` for autonomous execution. `/oh-my-claudecode:ultrawork` or `/team` for parallel fan-out across multiple agents.
->
-> **With OMX:** `codex` for fast boilerplate and single-file edits.
 >
 > **IDE-native:** Antigravity + Gemini agent pane for inline refactors and UI tweaks.
 

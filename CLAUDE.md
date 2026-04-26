@@ -6,13 +6,13 @@ This project was created from [open-scaffold-omc](https://github.com/jeanclaudev
 
 ## Layered architecture
 
-open-scaffold-omc has two layers. The **core methodology** (folder discipline, immutable plans, amendment protocol, ADRs, session handover) is framework-agnostic — it works with any agent or no agent at all. The **adapter-enhanced layer** adds orchestration skills (planning, autonomous execution, parallel agents, verification) that read this structure and automate the workflow. If OMC or OMX is installed, consult `docs/WORKFLOW.md` for the OMC skill callouts alongside each development phase.
+open-scaffold-omc has two layers. The **scaffold methodology** (folder discipline, immutable plans, amendment protocol, ADRs, session handover) is inherited from generic [open-scaffold](https://github.com/jeanclaudevibedan/open-scaffold). The **adapter layer** is OMC-native: `.omc` namespace, `osc-omc` CLI, and oh-my-claudecode / Claude Code handoffs for `/deep-interview`, `/ralplan`, `/team`, and `/ralph`.
 
 ## Where things live
 
 - **`MISSION.md`** — the project's mission, goals, and non-goals. The source of truth for *what* we're building. Contains an explicit `## Changelog` section that records every scope pivot.
 - **`.omc/plans/`** — plan files organized in stage subfolders (`active/`, `backlog/`, `done/`, `blocked/`). The folder IS the status. Plans are **immutable** once committed. New learnings become amendment files named `<slug>-amendment-<n>.md` in the same stage folder as the parent. The handoff template in `.omc/plans/handoff-template.md` defines the exact 7-section schema every plan follows. See `.omc/plans/WORKFLOW.md` for movement rules between stage folders.
-- **`docs/decisions/`** — `README.md` is the public design-choices page (paired views, immutable plans, agent-mediated orchestration). The full ADR records that back these decisions live internally in `.omc-dev/decisions/` and do not ship with the public template.
+- **`docs/decisions/`** — `README.md` is the public design-choices page (paired views, immutable plans, adapter-mediated orchestration). The full ADR records that back these decisions live internally in `.omc-dev/decisions/` and do not ship with the public template.
 - **`.omc-dev/`** (gitignored; populated only when working on open-scaffold-omc itself, not in cloned templates) — owner's internal workspace holding `plans/`, `decisions/` (full ADR records), `specs/`, and `snapshots/`. **Before proposing architectural changes to the scaffold itself, read `.omc-dev/plans/` and `.omc-dev/decisions/` first** — many design questions are already investigated there, and re-deriving a rejected decision wastes a session. Grep/Glob tools skip gitignored paths by default; include `.omc-dev/` explicitly when searching.
 - **`docs/WORKFLOW.md`** — the phase-to-tool-to-command cheat-sheet. Where to reach for which agent/skill at each development phase.
 - **`bootstrap.sh`** — optional idempotent day-one setup. Creates lazy dirs (`.omc/research/`, `.omc/state/`) and stamps MISSION.md's changelog with the bootstrap date.
@@ -35,7 +35,7 @@ If you cannot execute shell commands, check directly: first check that `MISSION.
 
 ## How to verify
 
-- Run `./verify.sh` (or `./verify.sh --strict` for full compliance) to check methodology adherence. Run OMC `/verify` for acceptance-criteria tracing.
+- Run `./verify.sh` (or `./verify.sh --strict` for full compliance) to check methodology adherence. OMC adapter handoffs may wrap verification, but acceptance-criteria evidence and `./verify.sh` remain the source of truth.
 - MISSION.md ships with the marker `<!-- mission:unset -->` and literal `TODO: define mission`. Verification tooling should treat the presence of either as "mission not yet defined." Remove both only when the real mission is written.
 - For any feature slice, verification must trace back to the acceptance criteria in the plan file under `.omc/plans/`.
 
@@ -66,7 +66,7 @@ When executing a plan from `.omc/plans/`, check whether it contains an `## Execu
 
 1. **Read the parallel groups and dependencies.** Identify which tasks can run concurrently and which must wait for prerequisites.
 2. **Propose delegation to the user:**
-   - **With OMC:** Suggest specific tools — `/team` for coordinated parallel agents across groups, or `/ultrawork` for fan-out within a group. Name the groups and tasks explicitly (e.g., "Group A (T1, T5) can run in parallel with no shared files — consider `/team`").
+   - **With OMC:** Suggest `/team` for coordinated parallel agents across groups, `/ultrawork` for fan-out within a group, or `/ralph` for persistent completion. Name the groups and tasks explicitly.
    - **Without OMC:** Describe the parallelism opportunity in plain text (e.g., "Tasks T1 and T5 are independent and could be run in separate sessions"). The user decides how to act on it.
 3. **Warn on risky parallelization.** If tasks marked as parallel in the Execution Strategy share files listed in the plan's "Files to touch" section, or if a task's dependency is in the same parallel group, flag the conflict before proceeding.
 
@@ -76,4 +76,4 @@ For users without a capable agent (local LLMs, manual workflows), the `./delegat
 
 ## Workflow
 
-See `docs/WORKFLOW.md` for the phase-to-tool cheat-sheet (deep interview, planning, autopilot/ralph, ultrawork/team, `/ccg` escape hatch, Codex+OMX, Antigravity Gemini, verify, amendment capture).
+See `docs/WORKFLOW.md` for the phase-to-tool cheat-sheet (deep interview, planning, OMC `/ralph`/`/team`, adapter handoffs, verify, amendment capture).

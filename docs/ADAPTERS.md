@@ -1,41 +1,27 @@
-# Runtime Adapters
+# Runtime Adapter Boundary
 
-open-scaffold-omc is the runtime-neutral core. It owns the project contract: mission, plans, amendments, verification, run artifacts, and prompt bundles under `.omc/`.
+This repository is [`jeanclaudevibedan/open-scaffold-omc`](https://github.com/jeanclaudevibedan/open-scaffold-omc), the OMC adapter for open-scaffold.
 
-Adapters are optional engines that consume that contract.
+## Adapter family
 
-## Generic core: `jeanclaudevibedan/open-scaffold-omc`
+| Repo | Namespace | CLI | Runtime |
+|---|---:|---:|---|
+| [open-scaffold](https://github.com/jeanclaudevibedan/open-scaffold) | `.osc` | `osc` | Runtime-neutral core |
+| [open-scaffold-omc](https://github.com/jeanclaudevibedan/open-scaffold-omc) | `.omc` | `osc-omc` | Claude Code + OMC |
+| [open-scaffold-omx](https://github.com/jeanclaudevibedan/open-scaffold-omx) | `.omx` | `osc-omx` | Codex CLI + OMX |
 
-Namespace: `.omc/`
-
-Responsibilities:
-- Parse missions, plans, amendments, acceptance criteria, and Execution Strategy sections.
-- Generate prompt/artifact bundles with `osc-omc`.
-- Keep all outputs inspectable as files.
-- Never spawn autonomous agents directly.
-
-## OMC adapter: `jeanclaudevibedan/open-scaffold-omc-omc`
+## This adapter
 
 Namespace: `.omc/`
+CLI: `osc-omc`
+Runtime: [oh-my-claudecode / Claude Code](https://github.com/yeachan-heo/oh-my-claudecode)
 
 Responsibilities:
-- Integrate open-scaffold-omc with oh-my-claudecode.
-- Translate scaffold plan state into OMC-native `/team`, `/ultrawork`, `/ralph`, verification, and amendment flows.
-- Shell out to `osc-omc` for shared parsing and prompt/artifact generation where possible.
-- Perform autonomous spawning through OMC, not through open-scaffold OMC-omc.
+- Keep scaffold methodology native to `.omc/plans/`.
+- Generate OMC-native handoffs for `/deep-interview`, `/ralplan`, `/team`, and `/ralph`.
+- Preserve mission-first planning, immutable plans, amendments, and `verify.sh` checks.
+- Keep runtime-specific hook/state/orchestration logic out of generic open-scaffold.
 
-## OMX adapter: `jeanclaudevibedan/open-scaffold-omc-omx`
+## Boundary rule
 
-Namespace: `.omx/`
-
-Responsibilities:
-- Integrate open-scaffold-omc with oh-my-codex and Codex CLI.
-- Follow OMX conventions: `.omx/` state, `AGENTS.md`, Codex skills/prompts, `.codex/hooks.json`, `$deep-interview`, `$ralplan`, `$team`, and `$ralph`.
-- Shell out to `osc-omc` for shared parsing and prompt/artifact generation where possible.
-- Perform autonomous spawning through OMX/Codex team runtime, not through open-scaffold OMC-omc.
-
-## Rule of thumb
-
-`.omc` is the chassis. `.omc` and `.omx` are engines.
-
-Do not put runtime-specific hook logic into open-scaffold OMC-omc. Put it in the adapter repo that owns that runtime.
+Generic open-scaffold owns `.osc` and prompt/artifact generation. This adapter owns `.omc` and OMC-native runtime handoffs. Do not push OMC-specific conventions back into the generic core.
