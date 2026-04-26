@@ -1,0 +1,26 @@
+# OS files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# open-scaffold OMC generated/ephemeral state
+.omc/state/
+.omc/research/
+.omc/runs/
+.omc/reviews/.tmp/
+
+# Node/TypeScript CLI artifacts
+node_modules/
+dist/
+coverage/
+
+# Owner development artifacts (not shipped with template)
+.omc-dev/
